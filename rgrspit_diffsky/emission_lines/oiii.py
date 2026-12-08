@@ -42,10 +42,10 @@ def get_observed_OIII(
     log_O_III_4959 = jnp.log10(O_III_4959 * rescaling_factor)
     log_O_III_5007 = jnp.log10(O_III_5007 * rescaling_factor)
 
-    log_O_III_5007_obs = loglum_noise + log_O_III_4959
+    log_O_III_4959_obs = loglum_noise + log_O_III_4959
     log_O_III_5007_obs = loglum_noise + log_O_III_5007
 
-    O_III_4959_obs = 10**log_O_III_5007_obs
+    O_III_4959_obs = 10**log_O_III_4959_obs
     O_III_5007_obs = 10**log_O_III_5007_obs
 
     return O_III_4959_obs, O_III_5007_obs
