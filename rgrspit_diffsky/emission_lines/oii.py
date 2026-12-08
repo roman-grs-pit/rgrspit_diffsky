@@ -39,10 +39,10 @@ def get_observed_OII(
     log_O_II_3726 = jnp.log10(O_II_3726 * rescaling_factor)
     log_O_II_3729 = jnp.log10(O_II_3729 * rescaling_factor)
 
-    log_O_II_3729_obs = loglum_noise + log_O_II_3726
+    log_O_II_3726_obs = loglum_noise + log_O_II_3726
     log_O_II_3729_obs = loglum_noise + log_O_II_3729
 
-    O_II_3726_obs = 10**log_O_II_3729_obs
+    O_II_3726_obs = 10**log_O_II_3726_obs
     O_II_3729_obs = 10**log_O_II_3729_obs
 
     return O_II_3726_obs, O_II_3729_obs
