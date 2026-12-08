@@ -2,7 +2,20 @@
 
 import numpy as np
 import pytest
-from rgrspit_diffsky.emission_lines.oii import sfr_to_OII3727_K98, K98_OII_COEF
+from jax import random as jran
+
+from ..oii import K98_OII_COEF, get_observed_OII, sfr_to_OII3727_K98
+
+
+def test_get_observed_OII():
+    ran_key = jran.key(0)
+    O_II_3726 = np.logspace(1, 2, 500)
+    O_II_3729 = np.logspace(1, 2, 500)
+
+    _res = get_observed_OII(O_II_3726, O_II_3729, ran_key)
+    O_II_3726_obs, O_II_3729_obs = _res
+    assert np.all(np.isfinite(O_II_3726_obs))
+    assert np.all(np.isfinite(O_II_3729_obs))
 
 
 def test_oii_conversion_known_values():

@@ -10,7 +10,7 @@ OII_LOGNOISE = 0.11
 
 
 def get_observed_OII(
-    lum_oii, ran_key, *, rescaling_factor=OII_RESCALING, noise=OII_LOGNOISE
+    O_II_3726, O_II_3729, ran_key, *, rescaling_factor=OII_RESCALING, noise=OII_LOGNOISE
 ):
     """Calculate observed [OII] luminosity with empirical correction
 
@@ -27,17 +27,25 @@ def get_observed_OII(
 
     Returns
     -------
-    lum_oii_obs : array, shape (n,)
+    O_II_3726_obs, O_II_3729_obs : array, shape (n,)
 
     Notes
     -----
     Credit to Wei Liu for the calibration of the empirical correction.
 
     """
-    loglum = jnp.log10(lum_oii * rescaling_factor)
-    loglum_obs = jran.normal(ran_key, shape=lum_oii.shape) * noise + loglum
-    lum_oii_obs = 10**loglum_obs
-    return lum_oii_obs
+    loglum_noise = jran.normal(ran_key, shape=O_II_3726.shape) * noise
+
+    log_O_II_3726 = jnp.log10(O_II_3726 * rescaling_factor)
+    log_O_II_3729 = jnp.log10(O_II_3729 * rescaling_factor)
+
+    log_O_II_3729_obs = loglum_noise + log_O_II_3726
+    log_O_II_3729_obs = loglum_noise + log_O_II_3729
+
+    O_II_3726_obs = 10**log_O_II_3729_obs
+    O_II_3729_obs = 10**log_O_II_3729_obs
+
+    return O_II_3726_obs, O_II_3729_obs
 
 
 # pylint: disable=invalid-name
